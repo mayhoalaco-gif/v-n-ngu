@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Học Liệu Số – Đăng Ký & Quản Lý File Dạy Học</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #1d3b8b 0%, #1565c0 52%, #0284c7 100%);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .glass-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .glass-search {
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .lesson-card {
+      border-radius: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+    }
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- ==================== HERO HEADER ==================== -->
+    <header class="hero-gradient rounded-[20px] p-5 sm:p-7 text-white shadow-xl shadow-blue-900/15 mb-6">
+      <!-- Top Row -->
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="min-w-0 flex-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3">
+            HỌC LIỆU SỐ · ĐĂNG KÝ FILE DẠY HỌC
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 id="pageTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Kho Học Liệu Số – Toán 11
+            </h1>
+            <button id="btnEditHeader" title="Chỉnh sửa tiêu đề & mô tả trang" class="p-1.5 rounded-lg glass-pill text-white/90 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base text-blue-100 mt-1.5">
+            <span id="pageSubtitle">Toán 11 · Chương 4: Quan hệ song song trong không gian</span>
+            <span class="mx-1.5">·</span>
+            <span id="headerTotalCount" class="font-semibold text-white">0 học liệu</span>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+          <button id="btnOpenRegister" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-blue-950 font-bold text-sm shadow-md transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Đăng ký file</span>
+          </button>
+
+          <button id="btnPageQR" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-blue-50 text-blue-900 font-bold text-sm shadow-md transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3v4h-3v-4zm4-3h3v3h-3v-3zm-4 0h3v2h-3v-2z" />
+            </svg>
+            <span>Mã QR trang này</span>
+          </button>
+
+          <button id="btnSortToggle" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full glass-pill text-white font-semibold text-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+            </svg>
+            <span id="sortLabel">Thứ tự gốc</span>
+          </button>
+
+          <button id="btnThemeToggle" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full glass-pill text-white font-semibold text-sm transition">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Chế độ Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Pills Row -->
+      <div class="flex flex-wrap items-center gap-2.5 mt-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs sm:text-sm">
+          <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span class="text-blue-100">Lượt truy cập mục lục:</span>
+          <strong id="statPageViews" class="font-bold text-white">0</strong>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs sm:text-sm">
+          <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-blue-100">Tổng lượt mở học liệu:</span>
+          <strong id="statTotalOpens" class="font-bold text-white">0</strong>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs sm:text-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/60"></span>
+          <span class="text-blue-50 font-medium">Lưu cục bộ trên thiết bị này</span>
+        </div>
+      </div>
+
+      <!-- Full-width Search Bar -->
+      <div class="relative mt-4">
+        <svg class="w-5 h-5 text-blue-200 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="Tìm theo tên bài, mã (01, 11, 12...) hoặc nhóm..." class="w-full pl-11 pr-10 py-3 rounded-full glass-search text-white placeholder-blue-200/80 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white/50 transition" />
+        <button id="btnClearSearch" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 mt-4 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </header>
+
+    <!-- ==================== STATUS & IMPORT/EXPORT BAR ==================== -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <p id="displayCountText" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">
+        Đang hiển thị <strong class="text-slate-900 dark:text-white">0 / 0</strong> học liệu
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnExportJSON" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Xuất dữ liệu (.json)</span>
+        </button>
+
+        <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Nhập dữ liệu (.json)</span>
+          <input id="inputImportJSON" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- ==================== CARDS GRID ==================== -->
+    <main id="cardsGrid" class="cards-grid">
+      <!-- Cards injected dynamically -->
+    </main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <div class="text-4xl mb-3">📂</div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-white">Không tìm thấy học liệu phù hợp</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thử thay đổi từ khóa tìm kiếm, chọn danh mục khác hoặc bấm "+ Đăng ký file" để thêm mới.</p>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="mt-10 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div>Kho Học Liệu Số · Lưu trữ an toàn trên trình duyệt bằng IndexedDB & LocalStorage</div>
+      <button id="btnResetDemo" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+        Khôi phục 4 học liệu mẫu
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: ĐĂNG KÝ / CHỈNH SỬA FILE ==================== -->
+  <div id="registerModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+        <h2 id="registerModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Đăng ký file dạy học mới</h2>
+        <button id="btnCloseRegister" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 font-bold text-xl flex items-center justify-center">×</button>
+      </div>
+
+      <form id="registerForm" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editLessonId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Mã học liệu *</label>
+            <input id="fieldCode" type="text" required placeholder="VD: Mã 01, Mã 15" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tên bài học / Tên file *</label>
+            <input id="fieldTitle" type="text" required placeholder="VD: Phép chiếu song song của hình lập phương" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nhóm danh mục *</label>
+            <select id="fieldCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Tổng quan">Tổng quan</option>
+              <option value="Hoạt động">Hoạt động</option>
+              <option value="Khái niệm">Khái niệm</option>
+              <option value="Tính chất">Tính chất</option>
+              <option value="Hình biểu diễn">Hình biểu diễn</option>
+              <option value="Ví dụ">Ví dụ</option>
+              <option value="Bài tập">Bài tập</option>
+              <option value="Tài liệu/Giáo án">Tài liệu/Giáo án</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Loại file hiển thị</label>
+            <select id="fieldFileType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="HTML">HTML (Mô phỏng tương tác)</option>
+              <option value="PDF">PDF</option>
+              <option value="Link">Link web</option>
+              <option value="Word">Word (.docx)</option>
+              <option value="PPTX">PowerPoint (.pptx)</option>
+              <option value="Ảnh">Hình ảnh (.png/.jpg)</option>
+              <option value="Video">Video (.mp4)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Source Tabs -->
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex gap-2 mb-3">
+            <button type="button" id="tabSourceFile" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+              📁 Tải file từ máy tính
+            </button>
+            <button type="button" id="tabSourceUrl" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              🔗 Gắn đường dẫn URL / Link
+            </button>
+          </div>
+
+          <div id="panelSourceFile">
+            <label class="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl cursor-pointer hover:border-blue-500 transition bg-white dark:bg-slate-900">
+              <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">Chọn tệp từ máy tính</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hỗ trợ .html, .pdf, .png, .jpg, .mp4, .docx, .pptx... (lưu bền vững trong IndexedDB)</span>
+              <input id="fieldFileUpload" type="file" class="hidden" accept=".html,.htm,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,.doc,.docx,.ppt,.pptx" />
+            </label>
+            <div id="selectedFileInfo" class="mt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400 hidden"></div>
+          </div>
+
+          <div id="panelSourceUrl" class="hidden">
+            <input id="fieldUrl" type="text" placeholder="VD: https://geogebra.org/... hoặc simulations/bai01.html" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Hỗ trợ link GitHub Pages, GeoGebra, Google Drive (link nhúng), YouTube hoặc đường dẫn tương đối.</p>
+          </div>
+        </div>
+
+        <!-- Thumbnail Picker -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Ảnh minh họa thẻ (chọn nhanh SVG hoặc tải ảnh)</label>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button type="button" data-svg-preset="svg1" class="svg-preset-btn p-2 rounded-xl border-2 border-blue-600 bg-white dark:bg-slate-800 h-20 flex items-center justify-center transition"></button>
+            <button type="button" data-svg-preset="svg2" class="svg-preset-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-20 flex items-center justify-center transition"></button>
+            <button type="button" data-svg-preset="svg3" class="svg-preset-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-20 flex items-center justify-center transition"></button>
+            <button type="button" data-svg-preset="svg4" class="svg-preset-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-20 flex items-center justify-center transition"></button>
+            <label class="p-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-blue-500 bg-slate-50 dark:bg-slate-800 h-20 flex flex-col items-center justify-center cursor-pointer text-center">
+              <span class="text-xs font-bold text-blue-600 dark:text-blue-400">+ Tải ảnh</span>
+              <span id="thumbUploadName" class="text-[10px] text-slate-500 truncate max-w-full px-1 mt-0.5">PNG/JPG</span>
+              <input id="fieldThumbUpload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Short Description -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Mô tả ngắn</label>
+          <textarea id="fieldDesc" rows="2" placeholder="Nhập mô tả ngắn gọn về nội dung học liệu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" id="btnCancelRegister" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+            Hủy
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md transition">
+            Lưu học liệu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CHỈNH SỬA TIÊU ĐỀ TRANG ==================== -->
+  <div id="headerEditModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">Chỉnh sửa thông tin trang</h3>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Tiêu đề chính</label>
+        <input id="inputHeaderTitle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Phụ đề / Tên chương</label>
+        <input id="inputHeaderSubtitle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnCancelHeaderEdit" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Hủy</button>
+        <button id="btnSaveHeaderEdit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TRÌNH XEM HỌC LIỆU (VIEWER) ==================== -->
+  <div id="viewerModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4">
+    <div id="viewerBox" class="bg-white dark:bg-slate-900 w-full h-full sm:h-[94vh] sm:max-w-7xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="viewerCodeBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">Mã 01</span>
+          <h3 id="viewerTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Đang mở học liệu...</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="btnViewerPrev" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">← Trước</button>
+          <button id="btnViewerNext" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-slate-600">Sau →</button>
+          <button id="btnViewerDownload" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Tải file về</button>
+          <button id="btnViewerQR" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-semibold">Mã QR</button>
+          <button id="btnViewerFullscreen" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-semibold">Toàn màn hình</button>
+          <button id="btnViewerClose" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Đóng</button>
+        </div>
+      </div>
+
+      <div id="viewerContent" class="flex-1 bg-slate-100 dark:bg-slate-950 relative overflow-auto flex items-center justify-center">
+        <!-- Content rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MÃ QR ==================== -->
+  <div id="qrModal" class="fixed inset-0 z-[60] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold text-slate-900 dark:text-white text-base">Mã QR truy cập nhanh</h3>
+        <button id="btnCloseQR" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 font-bold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div class="p-5 space-y-4 text-center">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Quét mã bằng camera điện thoại hoặc Zalo để mở nhanh học liệu.</p>
+        <div class="flex justify-center">
+          <img id="qrImage" src="" alt="Mã QR" class="w-52 h-52 p-2.5 bg-white rounded-2xl border border-slate-200 shadow-inner" />
+        </div>
+        <div class="flex gap-2">
+          <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button id="btnRegenQR" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shrink-0">Tạo lại</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnCopyQR" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold">Sao chép link</button>
+          <button id="btnCloseQRBottom" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XÁC NHẬN XÓA ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-[70] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+      <h3 id="confirmTitle" class="font-bold text-slate-900 dark:text-white text-base">Xác nhận xóa học liệu?</h3>
+      <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400">Hành động này sẽ xóa học liệu khỏi danh sách trên thiết bị này.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnConfirmCancel" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Hủy</button>
+        <button id="btnConfirmOk" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. CONSTANTS, SVG PRESETS & CATEGORY STYLES
+      ========================================================= */
+      const CATEGORIES = [
+        'Tất cả', 'Tổng quan', 'Hoạt động', 'Khái niệm',
+        'Tính chất', 'Hình biểu diễn', 'Ví dụ', 'Bài tập', 'Tài liệu/Giáo án'
+      ];
+
+      const CATEGORY_BADGE_CLASS = {
+        'Tổng quan': 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+        'Hoạt động': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+        'Khái niệm': 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300',
+        'Tính chất': 'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300',
+        'Hình biểu diễn': 'bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300',
+        'Ví dụ': 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+        'Bài tập': 'bg-pink-100 text-pink-700 dark:bg-pink-900/50 dark:text-pink-300',
+        'Tài liệu/Giáo án': 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+      };
+
+      const SVG_PRESETS = {
+        svg1: `<svg viewBox="0 0 240 120" class="w-full h-full">
+          <polygon points="35,96 175,96 205,72 65,72" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="80,22 145,16 170,34 105,40" fill="#a7f3d0" fill-opacity="0.65" stroke="#059669" stroke-width="1.8"/>
+          <polygon points="95,88 155,88 175,78 115,78" fill="#93c5fd" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
+          <line x1="80" y1="22" x2="95" y2="88" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="145" y1="16" x2="155" y2="88" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="170" y1="34" x2="175" y2="78" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+        </svg>`,
+        svg2: `<svg viewBox="0 0 240 120" class="w-full h-full">
+          <polygon points="30,96 185,96 210,74 55,74" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.8"/>
+          <circle cx="52" cy="24" r="10" fill="#f59e0b"/>
+          <rect x="108" y="42" width="16" height="44" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="60" y1="28" x2="178" y2="86" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="58" y1="32" x2="160" y2="86" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="108" y1="86" x2="178" y2="86" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        svg3: `<svg viewBox="0 0 240 120" class="w-full h-full">
+          <polygon points="35,96 185,96 208,74 58,74" fill="#f3e8ff" fill-opacity="0.55" stroke="#7c3aed" stroke-width="1.8"/>
+          <line x1="82" y1="22" x2="66" y2="70" stroke="#2563eb" stroke-width="2"/>
+          <text x="72" y="24" font-size="11" fill="#1d4ed8" font-style="italic" font-weight="bold">l</text>
+          <line x1="140" y1="24" x2="124" y2="84" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="140" cy="24" r="4" fill="#2563eb"/>
+          <text x="148" y="28" font-size="12" fill="#1d4ed8" font-weight="bold">M</text>
+          <circle cx="124" cy="84" r="4" fill="#7c3aed"/>
+          <text x="132" y="88" font-size="12" fill="#6d28d9" font-weight="bold">M'</text>
+        </svg>`,
+        svg4: `<svg viewBox="0 0 240 120" class="w-full h-full">
+          <polygon points="78,94 156,98 180,74 106,70" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="125" y1="16" x2="78" y2="94" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="125" y1="16" x2="156" y2="98" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="125" y1="16" x2="180" y2="74" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="125" y1="16" x2="106" y2="70" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="78" y1="94" x2="106" y2="70" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="106" y1="70" x2="180" y2="74" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <circle cx="125" cy="16" r="3.5" fill="#dc2626"/>
+          <text x="131" y="20" font-size="11" fill="#dc2626" font-weight="bold">S</text>
+        </svg>`
+      };
+
+      /* =========================================================
+         2. SAMPLE INTERACTIVE HTML CONTENT FOR DEMO ITEMS
+      ========================================================= */
+      function buildDemoHtml(title, subtitle, accentColor) {
+        return `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><style>
+          body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px;box-sizing:border-box}
+          .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;max-width:620px;width:100%;box-shadow:0 10px 25px rgba(15,23,42,.08);text-align:center}
+          h2{margin:0 0 8px;color:${accentColor}} p{color:#475569;font-size:14px;margin:0 0 18px}
+          canvas{width:100%;height:260px;background:#f1f5f9;border-radius:12px;border:1px solid #cbd5e1;display:block}
+          .ctrl{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;font-weight:600}
+          input[type=range]{width:220px;accent-color:${accentColor}}
+        </style></head><body><div class="card">
+          <h2>${title}</h2><p>${subtitle}</p>
+          <canvas id="c" width="560" height="260"></canvas>
+          <div class="ctrl"><span>Góc phương chiếu Δ:</span><input id="r" type="range" min="-45" max="45" value="20"><span id="v">20°</span></div>
+        </div><script>
+          const c=document.getElementById('c'),x=c.getContext('2d'),r=document.getElementById('r'),v=document.getElementById('v');
+          function draw(){
+            const a=Number(r.value); v.textContent=a+'°';
+            x.clearRect(0,0,560,260);
+            // Plane (P)
+            x.fillStyle='rgba(37,99,235,0.12)'; x.strokeStyle='#2563eb'; x.lineWidth=2;
+            x.beginPath(); x.moveTo(60,220); x.lineTo(440,220); x.lineTo(500,165); x.lineTo(120,165); x.closePath(); x.fill(); x.stroke();
+            const dx=Math.tan(a*Math.PI/180)*110;
+            const mx=260, my=65, mpx=mx+dx, mpy=192;
+            // Ray
+            x.setLineDash([6,5]); x.strokeStyle='#f59e0b'; x.beginPath(); x.moveTo(mx,my); x.lineTo(mpx,mpy); x.stroke(); x.setLineDash([]);
+            // Points
+            x.fillStyle='#ef4444'; x.beginPath(); x.arc(mx,my,6,0,Math.PI*2); x.fill();
+            x.font='bold 15px sans-serif'; x.fillText('M',mx+10,my+4);
+            x.fillStyle='${accentColor}'; x.beginPath(); x.arc(mpx,mpy,6,0,Math.PI*2); x.fill();
+            x.fillText("M'",mpx+10,mpy+5);
+          }
+          r.oninput=draw; draw();
+        <\/script></body></html>`;
+      }
+
+      const DEFAULT_LESSONS = [
+        {
+          id: 'demo-01',
+          code: 'Mã 01',
+          title: 'Tổng quan: Phép chiếu song song',
+          category: 'Tổng quan',
+          fileType: 'HTML',
+          sourceType: 'inline',
+          url: '',
+          inlineHtml: buildDemoHtml('Mã 01 · Tổng quan Phép chiếu song song', 'Kéo thanh trượt để thay đổi góc phương chiếu Δ và quan sát hình chiếu M\' trên mặt phẳng (P).', '#2563eb'),
+          thumbType: 'preset',
+          thumbValue: 'svg1',
+          desc: 'Giới thiệu trực quan mặt phẳng chiếu (P), phương chiếu Δ và hình chiếu song song của hình phẳng.',
+          opens: 2,
+          createdAt: 1
+        },
+        {
+          id: 'demo-11',
+          code: 'Mã 11',
+          title: 'Hoạt động: Bóng nắng và phương chiếu',
+          category: 'Hoạt động',
+          fileType: 'HTML',
+          sourceType: 'inline',
+          url: '',
+          inlineHtml: buildDemoHtml('Mã 11 · Hoạt động: Bóng nắng & phương chiếu', 'Mô phỏng tia nắng mặt trời tạo bóng của vật thể lên mặt đất theo phương chiếu song song.', '#059669'),
+          thumbType: 'preset',
+          thumbValue: 'svg2',
+          desc: 'Khởi động bài học từ hiện tượng thực tế: bóng nắng của cột cờ và khung cửa sổ.',
+          opens: 0,
+          createdAt: 2
+        },
+        {
+          id: 'demo-12',
+          code: 'Mã 12',
+          title: 'Khái niệm: Ảnh của điểm qua phép chiếu song song',
+          category: 'Khái niệm',
+          fileType: 'HTML',
+          sourceType: 'inline',
+          url: '',
+          inlineHtml: buildDemoHtml('Mã 12 · Ảnh của điểm M qua phép chiếu song song', 'Quan sát đường thẳng qua M song song với l cắt mặt phẳng (P) tại M\'.', '#7c3aed'),
+          thumbType: 'preset',
+          thumbValue: 'svg3',
+          desc: 'Minh họa định nghĩa ảnh M\' của điểm M lên mặt phẳng (P) theo phương l.',
+          opens: 0,
+          createdAt: 3
+        },
+        {
+          id: 'demo-21',
+          code: 'Mã 21',
+          title: 'Bài tập: Phiếu luyện tập hình biểu diễn',
+          category: 'Bài tập',
+          fileType: 'HTML',
+          sourceType: 'inline',
+          url: '',
+          inlineHtml: buildDemoHtml('Mã 21 · Phiếu luyện tập hình biểu diễn', 'Bài tập tương tác kiểm tra kiến thức về nét liền, nét đứt và hình biểu diễn hình chóp.', '#db2777'),
+          thumbType: 'preset',
+          thumbValue: 'svg4',
+          desc: 'Tổng hợp câu hỏi luyện tập về hình biểu diễn hình chóp, hình lăng trụ và hình lập phương.',
+          opens: 0,
+          createdAt: 4
+        }
+      ];
+
+      /* =========================================================
+         3. INDEXEDDB WRAPPER (PERSISTENT FILE STORAGE)
+      ========================================================= */
+      const DB_NAME = 'KhoHocLieuSoDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'lessons';
+      let db = null;
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = e => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = e => { db = e.target.result; resolve(db); };
+          req.onerror = e => reject(e.target.error);
+        });
+      }
+
+      function dbGetAll() {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbPut(item) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function dbDelete(id) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      /* =========================================================
+         4. APPLICATION STATE & LOCALSTORAGE META
+      ========================================================= */
+      const META_KEY = 'khohoclieuso_meta_v1';
+      let meta = {
+        title: 'Kho Học Liệu Số – Toán 11',
+        subtitle: 'Toán 11 · Chương 4: Quan hệ song song trong không gian',
+        pageViews: 0,
+        theme: 'light'
+      };
+
+      let lessons = [];
+      let activeCategory = 'Tất cả';
+      let searchQuery = '';
+      let sortMode = 'default'; // 'default' | 'popular'
+      let currentViewerList = [];
+      let currentViewerIdx = 0;
+
+      // Form temporary state
+      let formSourceType = 'file'; // 'file' | 'url'
+      let formUploadedFile = null; // { name, mime, dataUrl }
+      let formThumbType = 'preset'; // 'preset' | 'image'
+      let formThumbValue = 'svg1';
+
+      function loadMeta() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+          meta = { ...meta, ...saved };
+        } catch (e) {}
+        meta.pageViews = (Number(meta.pageViews) || 0) + 1;
+        saveMeta();
+      }
+
+      function saveMeta() {
+        try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+        document.getElementById('pageTitle').textContent = meta.title;
+        document.getElementById('pageSubtitle').textContent = meta.subtitle;
+        document.getElementById('statPageViews').textContent = meta.pageViews;
+      }
+
+      function applyTheme(theme) {
+        meta.theme = theme;
+        const html = document.documentElement;
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          document.getElementById('themeLabel').textContent = 'Chế độ Sáng';
+        } else {
+          html.classList.remove('dark');
+          document.getElementById('themeIcon').textContent = '🌙';
+          document.getElementById('themeLabel').textContent = 'Chế độ Tối';
+        }
+        saveMeta();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+
+      /* =========================================================
+         5. RENDERING: TABS, STATS, AND CARDS
+      ========================================================= */
+      function getFilteredLessons() {
+        let list = lessons.slice();
+        if (activeCategory !== 'Tất cả') {
+          list = list.filter(l => l.category === activeCategory);
+        }
+        if (searchQuery.trim()) {
+          const q = searchQuery.trim().toLowerCase();
+          list = list.filter(l =>
+            (l.title || '').toLowerCase().includes(q) ||
+            (l.code || '').toLowerCase().includes(q) ||
+            (l.category || '').toLowerCase().includes(q) ||
+            (l.desc || '').toLowerCase().includes(q)
+          );
+        }
+        if (sortMode === 'popular') {
+          list.sort((a, b) => (b.opens || 0) - (a.opens || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+        } else {
+          list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        }
+        return list;
+      }
+
+      function renderCategoryTabs() {
+        const container = document.getElementById('categoryTabs');
+        container.innerHTML = CATEGORIES.map(cat => {
+          const count = cat === 'Tất cả' ? lessons.length : lessons.filter(l => l.category === cat).length;
+          const isActive = cat === activeCategory;
+          const cls = isActive
+            ? 'bg-white text-blue-900 font-bold shadow-sm'
+            : 'glass-pill text-white/95 font-medium';
+          return `<button data-cat="${cat}" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap transition ${cls}">
+            ${cat} (${count})
+          </button>`;
+        }).join('');
+
+        container.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        const totalOpens = lessons.reduce((sum, l) => sum + (Number(l.opens) || 0), 0);
+        document.getElementById('headerTotalCount').textContent = `${lessons.length} học liệu`;
+        document.getElementById('statTotalOpens').textContent = totalOpens;
+        renderCategoryTabs();
+
+        const filtered = getFilteredLessons();
+        document.getElementById('displayCountText').innerHTML =
+          `Đang hiển thị <strong class="text-slate-900 dark:text-white">${filtered.length} / ${lessons.length}</strong> học liệu`;
+
+        const grid = document.getElementById('cardsGrid');
+        const empty = document.getElementById('emptyState');
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(item => {
+          const catClass = CATEGORY_BADGE_CLASS[item.category] || 'bg-slate-100 text-slate-700';
+          const thumbHTML = item.thumbType === 'image' && item.thumbValue
+            ? `<img src="${item.thumbValue}" alt="${item.title}" class="w-full h-full object-cover rounded-xl" />`
+            : (SVG_PRESETS[item.thumbValue] || SVG_PRESETS.svg1);
+
+          return `
+            <article data-card-id="${item.id}" class="lesson-card bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-700 p-4 flex flex-col cursor-pointer">
+              <!-- Top Row: Code + Category -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold">
+                  ${item.code || 'Mã --'}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${catClass}">
+                  ${item.category}
+                </span>
+              </div>
+
+              <!-- Illustration Box -->
+              <div class="h-36 w-full rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-2 flex items-center justify-center overflow-hidden mb-3">
+                ${thumbHTML}
+              </div>
+
+              <!-- Title & File Type -->
+              <div class="flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-snug line-clamp-2">
+                    ${item.title}
+                  </h3>
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800 text-[11px] font-bold shrink-0">
+                    ${item.fileType || 'HTML'}
+                  </span>
+                </div>
+                ${item.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${item.desc}</p>` : ''}
+              </div>
+
+              <!-- Footer: Views + Utility Buttons -->
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>${item.opens || 0} lượt</span>
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button data-act="open" data-id="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Mở</button>
+                  <button data-act="qr" data-id="${item.id}" title="Mã QR" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">QR</button>
+                  <button data-act="edit" data-id="${item.id}" title="Chỉnh sửa" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-slate-600 dark:text-slate-300 text-xs transition">✏️</button>
+                  <button data-act="delete" data-id="${item.id}" title="Xóa" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-600 dark:text-slate-300 text-xs transition">🗑️</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind card clicks
+        grid.querySelectorAll('[data-card-id]').forEach(card => {
+          card.addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+            openViewerById(card.getAttribute('data-card-id'));
+          });
+        });
+        grid.querySelectorAll('[data-act]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const act = btn.getAttribute('data-act');
+            const id = btn.getAttribute('data-id');
+            if (act === 'open') openViewerById(id);
+            else if (act === 'qr') openQRForLesson(id);
+            else if (act === 'edit') openRegisterModal(id);
+            else if (act === 'delete') confirmDeleteLesson(id);
+          });
+        });
+      }
+
+      /* =========================================================
+         6. REGISTER / EDIT MODAL LOGIC
+      ========================================================= */
+      function initPresetButtons() {
+        document.querySelectorAll('.svg-preset-btn').forEach(btn => {
+          const key = btn.getAttribute('data-svg-preset');
+          btn.innerHTML = SVG_PRESETS[key];
+          btn.addEventListener('click', () => {
+            formThumbType = 'preset';
+            formThumbValue = key;
+            highlightPresetButton();
+          });
+        });
+      }
+
+      function highlightPresetButton() {
+        document.querySelectorAll('.svg-preset-btn').forEach(btn => {
+          const key = btn.getAttribute('data-svg-preset');
+          const active = formThumbType === 'preset' && formThumbValue === key;
+          btn.classList.toggle('border-blue-600', active);
+          btn.classList.toggle('border-slate-200', !active);
+          btn.classList.toggle('dark:border-slate-700', !active);
+        });
+      }
+
+      function switchSourceTab(type) {
+        formSourceType = type;
+        const isFile = type === 'file';
+        document.getElementById('tabSourceFile').className = `flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${isFile ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`;
+        document.getElementById('tabSourceUrl').className = `flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition ${!isFile ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`;
+        document.getElementById('panelSourceFile').classList.toggle('hidden', !isFile);
+        document.getElementById('panelSourceUrl').classList.toggle('hidden', isFile);
+      }
+
+      function openRegisterModal(editId = null) {
+        document.getElementById('registerForm').reset();
+        document.getElementById('editLessonId').value = '';
+        document.getElementById('selectedFileInfo').classList.add('hidden');
+        document.getElementById('thumbUploadName').textContent = 'PNG/JPG';
+        formUploadedFile = null;
+        formThumbType = 'preset';
+        formThumbValue = 'svg1';
+
+        if (editId) {
+          const item = lessons.find(l => l.id === editId);
+          if (!item) return;
+          document.getElementById('registerModalTitle').textContent = 'Chỉnh sửa học liệu';
+          document.getElementById('editLessonId').value = item.id;
+          document.getElementById('fieldCode').value = item.code || '';
+          document.getElementById('fieldTitle').value = item.title || '';
+          document.getElementById('fieldCategory').value = item.category || 'Tổng quan';
+          document.getElementById('fieldFileType').value = item.fileType || 'HTML';
+          document.getElementById('fieldDesc').value = item.desc || '';
+          formThumbType = item.thumbType || 'preset';
+          formThumbValue = item.thumbValue || 'svg1';
+
+          if (item.sourceType === 'url') {
+            switchSourceTab('url');
+            document.getElementById('fieldUrl').value = item.url || '';
+          } else {
+            switchSourceTab('file');
+            if (item.fileData) {
+              formUploadedFile = item.fileData;
+              const info = document.getElementById('selectedFileInfo');
+              info.textContent = `✓ Tệp hiện tại: ${item.fileData.name}`;
+              info.classList.remove('hidden');
+            }
+          }
+        } else {
+          document.getElementById('registerModalTitle').textContent = 'Đăng ký file dạy học mới';
+          switchSourceTab('file');
+        }
+
+        highlightPresetButton();
+        document.getElementById('registerModal').classList.remove('hidden');
+      }
+
+      // Auto detect file type on upload
+      document.getElementById('fieldFileUpload').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          formUploadedFile = { name: file.name, mime: file.type, dataUrl: reader.result };
+          const info = document.getElementById('selectedFileInfo');
+          info.textContent = `✓ Đã chọn: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+          info.classList.remove('hidden');
+
+          // Auto set title & fileType if empty
+          const titleEl = document.getElementById('fieldTitle');
+          if (!titleEl.value.trim()) titleEl.value = file.name.replace(/\.[^/.]+$/, '');
+          const ext = file.name.split('.').pop().toLowerCase();
+          const typeEl = document.getElementById('fieldFileType');
+          if (['html', 'htm'].includes(ext)) typeEl.value = 'HTML';
+          else if (ext === 'pdf') typeEl.value = 'PDF';
+          else if (['doc', 'docx'].includes(ext)) typeEl.value = 'Word';
+          else if (['ppt', 'pptx'].includes(ext)) typeEl.value = 'PPTX';
+          else if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) typeEl.value = 'Ảnh';
+          else if (['mp4', 'webm'].includes(ext)) typeEl.value = 'Video';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('fieldThumbUpload').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          formThumbType = 'image';
+          formThumbValue = reader.result;
+          document.getElementById('thumbUploadName').textContent = file.name;
+          highlightPresetButton();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const editId = document.getElementById('editLessonId').value;
+        const existing = editId ? lessons.find(l => l.id === editId) : null;
+
+        const urlVal = document.getElementById('fieldUrl').value.trim();
+        if (formSourceType === 'url' && !urlVal) {
+          showToast('Vui lòng nhập đường dẫn URL!');
+          return;
+        }
+        if (formSourceType === 'file' && !formUploadedFile && !(existing && existing.inlineHtml)) {
+          showToast('Vui lòng chọn tệp từ máy tính hoặc chuyển sang tab Link!');
+          return;
+        }
+
+        const item = {
+          id: editId || ('item-' + Date.now()),
+          code: document.getElementById('fieldCode').value.trim(),
+          title: document.getElementById('fieldTitle').value.trim(),
+          category: document.getElementById('fieldCategory').value,
+          fileType: document.getElementById('fieldFileType').value,
+          sourceType: formSourceType === 'url' ? 'url' : (formUploadedFile ? 'file' : (existing?.sourceType || 'file')),
+          url: formSourceType === 'url' ? urlVal : '',
+          fileData: formSourceType === 'file' ? formUploadedFile : null,
+          inlineHtml: (!formUploadedFile && existing?.inlineHtml) ? existing.inlineHtml : null,
+          thumbType: formThumbType,
+          thumbValue: formThumbValue,
+          desc: document.getElementById('fieldDesc').value.trim(),
+          opens: existing ? (existing.opens || 0) : 0,
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+
+        await dbPut(item);
+        lessons = await dbGetAll();
+        document.getElementById('registerModal').classList.add('hidden');
+        renderAll();
+        showToast(editId ? 'Đã cập nhật học liệu!' : 'Đã đăng ký học liệu mới!');
+      });
+
+      /* =========================================================
+         7. VIEWER MODAL LOGIC
+      ========================================================= */
+      function dataUrlToBlobUrl(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([arr], { type: mime }));
+      }
+
+      let activeBlobUrl = null;
+
+      async function openViewerById(id) {
+        currentViewerList = getFilteredLessons();
+        const idx = currentViewerList.findIndex(l => l.id === id);
+        if (idx === -1) return;
+        currentViewerIdx = idx;
+        await showCurrentViewerItem();
+        document.getElementById('viewerModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      async function showCurrentViewerItem() {
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+        const item = currentViewerList[currentViewerIdx];
+        if (!item) return;
+
+        // Increment open count
+        item.opens = (Number(item.opens) || 0) + 1;
+        await dbPut(item);
+        const mainRef = lessons.find(l => l.id === item.id);
+        if (mainRef) mainRef.opens = item.opens;
+        renderAll();
+
+        document.getElementById('viewerCodeBadge').textContent = item.code || 'Mã --';
+        document.getElementById('viewerTitle').textContent = item.title;
+        const container = document.getElementById('viewerContent');
+        container.innerHTML = '';
+
+        if (item.sourceType === 'inline' && item.inlineHtml) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'w-full h-full border-0 bg-white';
+          iframe.srcdoc = item.inlineHtml;
+          container.appendChild(iframe);
+        } else if (item.sourceType === 'url' && item.url) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'w-full h-full border-0 bg-white';
+          iframe.src = item.url;
+          container.appendChild(iframe);
+        } else if (item.sourceType === 'file' && item.fileData) {
+          const { name, mime, dataUrl } = item.fileData;
+          const ext = (name.split('.').pop() || '').toLowerCase();
+
+          if (['html', 'htm'].includes(ext) || mime === 'text/html') {
+            activeBlobUrl = dataUrlToBlobUrl(dataUrl);
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full border-0 bg-white';
+            iframe.src = activeBlobUrl;
+            container.appendChild(iframe);
+          } else if (ext === 'pdf' || mime === 'application/pdf') {
+            activeBlobUrl = dataUrlToBlobUrl(dataUrl);
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full border-0 bg-white';
+            iframe.src = activeBlobUrl;
+            container.appendChild(iframe);
+          } else if (mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) {
+            const img = document.createElement('img');
+            img.src = dataUrl;
+            img.alt = name;
+            img.className = 'max-w-full max-h-full object-contain p-4';
+            container.appendChild(img);
+          } else if (mime.startsWith('video/') || ['mp4', 'webm'].includes(ext)) {
+            const vid = document.createElement('video');
+            vid.src = dataUrl;
+            vid.controls = true;
+            vid.className = 'max-w-full max-h-full rounded-xl';
+            container.appendChild(vid);
+          } else {
+            // Word / PPTX / Other
+            container.innerHTML = `
+              <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-700 text-center max-w-md shadow-lg">
+                <div class="text-5xl mb-3">📄</div>
+                <h4 class="font-bold text-lg text-slate-900 dark:text-white">${name}</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Định dạng tệp ${item.fileType} không hỗ trợ xem trực tiếp trên trình duyệt. Vui lòng tải xuống để mở bằng Word/PowerPoint.</p>
+                <button id="btnInlineDownload" class="mt-5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Tải tệp xuống ngay</button>
+              </div>
+            `;
+            document.getElementById('btnInlineDownload').onclick = () => downloadLessonFile(item);
+          }
+        }
+      }
+
+      function downloadLessonFile(item) {
+        if (!item) return;
+        const a = document.createElement('a');
+        if (item.sourceType === 'file' && item.fileData) {
+          a.href = item.fileData.dataUrl;
+          a.download = item.fileData.name;
+          a.click();
+        } else if (item.sourceType === 'inline' && item.inlineHtml) {
+          const blob = new Blob([item.inlineHtml], { type: 'text/html;charset=utf-8' });
+          a.href = URL.createObjectURL(blob);
+          a.download = `${item.code || 'hoc-lieu'}.html`;
+          a.click();
+        } else if (item.sourceType === 'url' && item.url) {
+          window.open(item.url, '_blank');
+        }
+      }
+
+      /* =========================================================
+         8. QR, DELETE CONFIRM, IMPORT/EXPORT JSON
+      ========================================================= */
+      function openQRModal(url) {
+        document.getElementById('qrUrlInput').value = url;
+        updateQRImg(url);
+        document.getElementById('qrModal').classList.remove('hidden');
+      }
+
+      function updateQRImg(url) {
+        const clean = url || window.location.href;
+        document.getElementById('qrImage').src =
+          'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(clean);
+      }
+
+      function openQRForLesson(id) {
+        const item = lessons.find(l => l.id === id);
+        if (!item) return;
+        const url = (item.sourceType === 'url' && item.url)
+          ? new URL(item.url, window.location.href).href
+          : `${window.location.href.split('#')[0]}#${item.id}`;
+        openQRModal(url);
+      }
+
+      let pendingConfirmAction = null;
+      function showConfirm(title, message, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        pendingConfirmAction = onOk;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function confirmDeleteLesson(id) {
+        const item = lessons.find(l => l.id === id);
+        if (!item) return;
+        showConfirm('Xóa học liệu?', `Bạn có chắc muốn xóa "${item.title}" khỏi kho học liệu?`, async () => {
+          await dbDelete(id);
+          lessons = await dbGetAll();
+          renderAll();
+          showToast('Đã xóa học liệu!');
+        });
+      }
+
+      /* =========================================================
+         9. EVENT LISTENERS & BOOTSTRAP
+      ========================================================= */
+      document.getElementById('btnOpenRegister').onclick = () => openRegisterModal(null);
+      document.getElementById('btnCloseRegister').onclick = () => document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('btnCancelRegister').onclick = () => document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('tabSourceFile').onclick = () => switchSourceTab('file');
+      document.getElementById('tabSourceUrl').onclick = () => switchSourceTab('url');
+
+      document.getElementById('btnPageQR').onclick = () => openQRModal(window.location.href);
+      document.getElementById('btnCloseQR').onclick = () => document.getElementById('qrModal').classList.add('hidden');
+      document.getElementById('btnCloseQRBottom').onclick = () => document.getElementById('qrModal').classList.add('hidden');
+      document.getElementById('btnRegenQR').onclick = () => {
+        updateQRImg(document.getElementById('qrUrlInput').value.trim());
+        showToast('Đã tạo lại mã QR');
+      };
+      document.getElementById('btnCopyQR').onclick = () => {
+        const inp = document.getElementById('qrUrlInput');
+        inp.select();
+        inp.setSelectionRange(0, 99999);
+        try { document.execCommand('copy'); showToast('Đã sao chép đường dẫn!'); }
+        catch (e) { showToast('Không thể sao chép tự động'); }
+      };
+
+      document.getElementById('btnSortToggle').onclick = () => {
+        sortMode = sortMode === 'default' ? 'popular' : 'default';
+        document.getElementById('sortLabel').textContent = sortMode === 'default' ? 'Thứ tự gốc' : 'Mở nhiều nhất';
+        renderAll();
+      };
+
+      document.getElementById('btnThemeToggle').onclick = () => {
+        applyTheme(meta.theme === 'dark' ? 'light' : 'dark');
+      };
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        btnClearSearch.classList.toggle('hidden', !searchQuery);
+        renderAll();
+      });
+      btnClearSearch.onclick = () => {
+        searchInput.value = '';
+        searchQuery = '';
+        btnClearSearch.classList.add('hidden');
+        renderAll();
+      };
+
+      // Header Edit
+      document.getElementById('btnEditHeader').onclick = () => {
+        document.getElementById('inputHeaderTitle').value = meta.title;
+        document.getElementById('inputHeaderSubtitle').value = meta.subtitle;
+        document.getElementById('headerEditModal').classList.remove('hidden');
+      };
+      document.getElementById('btnCancelHeaderEdit').onclick = () => document.getElementById('headerEditModal').classList.add('hidden');
+      document.getElementById('btnSaveHeaderEdit').onclick = () => {
+        meta.title = document.getElementById('inputHeaderTitle').value.trim() || 'Kho Học Liệu Số';
+        meta.subtitle = document.getElementById('inputHeaderSubtitle').value.trim();
+        saveMeta();
+        document.getElementById('headerEditModal').classList.add('hidden');
+        showToast('Đã lưu thông tin trang!');
+      };
+
+      // Viewer Controls
+      document.getElementById('btnViewerClose').onclick = () => {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+        document.getElementById('viewerModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('btnViewerPrev').onclick = () => {
+        currentViewerIdx = (currentViewerIdx - 1 + currentViewerList.length) % currentViewerList.length;
+        showCurrentViewerItem();
+      };
+      document.getElementById('btnViewerNext').onclick = () => {
+        currentViewerIdx = (currentViewerIdx + 1) % currentViewerList.length;
+        showCurrentViewerItem();
+      };
+      document.getElementById('btnViewerDownload').onclick = () => downloadLessonFile(currentViewerList[currentViewerIdx]);
+      document.getElementById('btnViewerQR').onclick = () => openQRForLesson(currentViewerList[currentViewerIdx]?.id);
+      document.getElementById('btnViewerFullscreen').onclick = () => {
+        const el = document.getElementById('viewerBox');
+        if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      };
+
+      // Confirm Modal
+      document.getElementById('btnConfirmCancel').onclick = () => document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('btnConfirmOk').onclick = async () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (pendingConfirmAction) await pendingConfirmAction();
+        pendingConfirmAction = null;
+      };
+
+      // Export / Import JSON
+      document.getElementById('btnExportJSON').onclick = () => {
+        const payload = { meta, lessons };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kho-hoc-lieu-so.json';
+        a.click();
+        showToast('Đã xuất tệp sao lưu .json!');
+      };
+
+      document.getElementById('inputImportJSON').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed.lessons)) {
+              for (const item of parsed.lessons) await dbPut(item);
+              if (parsed.meta) { meta = { ...meta, ...parsed.meta }; saveMeta(); }
+              lessons = await dbGetAll();
+              renderAll();
+              showToast(`Đã nhập thành công ${parsed.lessons.length} học liệu!`);
+            } else {
+              showToast('Tệp JSON không đúng định dạng!');
+            }
+          } catch (err) {
+            showToast('Lỗi đọc tệp JSON!');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Reset Demo
+      document.getElementById('btnResetDemo').onclick = () => {
+        showConfirm('Khôi phục 4 học liệu mẫu?', 'Các học liệu mẫu (Mã 01, 11, 12, 21) sẽ được thêm lại vào kho.', async () => {
+          for (const d of DEFAULT_LESSONS) await dbPut(d);
+          lessons = await dbGetAll();
+          renderAll();
+          showToast('Đã khôi phục 4 học liệu mẫu!');
+        });
+      };
+
+      // Boot
+      window.onload = async function () {
+        initPresetButtons();
+        loadMeta();
+        applyTheme(meta.theme);
+        await openDB();
+        lessons = await dbGetAll();
+        if (!lessons.length) {
+          for (const d of DEFAULT_LESSONS) await dbPut(d);
+          lessons = await dbGetAll();
+        }
+        renderAll();
+      };
+    })();
+  </script>
+</body>
+</html>
